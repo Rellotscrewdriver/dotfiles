@@ -1,0 +1,68 @@
+name: Quickshell test
+
+on:
+  push:
+    branches: 
+      - "neoRice"
+      - "ci/**"
+    paths-ignore:
+      - "**.md"
+      - ".gitignore"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/pull_request_template.md"
+  pull_request:
+    branches:
+      - 'neoRice'
+      - "ci/**"
+    paths-ignore:
+      - "**.md"
+      - ".gitignore"
+      - "LICENSE"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/pull_request_template.md"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        submodules: true
+
+    - uses: jurplel/install-qt-action@v4
+      if: ${{ !env.ACT }} # for local act software to quickly test workflow files 
+      with:
+        version: '6.12.0'
+        setup-python: false
+        use-official: true
+
+    - name: Set reusable strings
+      # Turn repeated input strings (such as the build output directory) into step outputs. These step outputs can be used throughout the workflow file.
+      id: strings
+      shell: bash
+      run: echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
+
+    - name: Install System Graphics Dependencies
+      if: runner.os == 'Linux'      
+      run: |
+          sudo add-apt-repository -y ppa:duxlabs/dux-repo
+          sudo apt-get update
+          sudo apt-get install -y quickshell weston libgl1-mesa-dev libxcb-cursor0
+
+    - name: Dry run quickshell 
+      env:
+        XDG_RUNTIME_DIR: /tmp/runtime 
+        WAYLAND_DISPLAY: wayland-1
+        QT_QPA_PLATFORM: wayland
+      # I hate to configure weston JUST TO dry run quickshell fuccccccckkkkkk
+      run: |
+        mkdir -p /tmp/runtime && chmod 700 /tmp/runtime
+        weston --backend=headless-backend.so --socket=wayland-1 >/dev/null 2>&1 &
+        WESTON_PID=$!
+        sleep 1
+        timeout 30s qs -p "$PWD/config/quickshell" || CODE=$?
+        kill $WESTON_PID 2>/dev/null

@@ -1,0 +1,4 @@
+*.log
+token
+__pycache__
+*.pyc

@@ -1,0 +1,12 @@
+[icon]
+prepend_conds = [
+	{ if = "hidden & dir",  text = "👻" },  # Hidden directories
+	{ if = "dir",           text = "📁" },  # Directories
+	{ if = "!(dir | link)", text = "📄" },  # Normal files (not directories or symlinks)
+]
+dirs = [
+	{ name = "Desktop", text = "", fg = "#563d7c" },
+]
+exts = [
+	{ name = "mp3", text = "", fg = "#00afff" },
+]

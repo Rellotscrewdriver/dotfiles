@@ -39,9 +39,11 @@ jobs:
         version: '6.12.0'
         setup-python: false
         use-official: true
-
+  
+    # I swear if specifing arm64v3 doesn't work I would throw a cannon at canonical
     - name: Install System Graphics Dependencies
       run: |
+          sudo dpkg --add-architecture amd64v3
           sudo add-apt-repository -y ppa:duxlabs/dux-repo
           sudo apt-get update
           sudo apt-get install -y quickshell:amd64 weston libgl1-mesa-dev libxcb-cursor0

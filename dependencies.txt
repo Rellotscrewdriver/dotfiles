@@ -1,0 +1,11 @@
+this is a list containing known dependencies
+
+niri
+yazi
+wezterm
+cava
+btop(still the best)
+quickshell
+nemo(still good)
+loupe(photo viewer)
+xdg-mime + xdg-open

@@ -1,0 +1,2 @@
+* text=auto eol=lf
+assets/** filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,1 @@
+# this file will be used to install the configs and configure themes

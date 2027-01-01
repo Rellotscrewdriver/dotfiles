@@ -1,0 +1,46 @@
+name: Lua Linting
+
+on:
+  push:
+    branches:
+      - "neoRice"
+      - "ci/**" 
+    paths:
+      - '**.lua'
+      - '.luacheckrc'
+      - '.github/workflows/lualinter.yml'
+  pull_request:
+    paths:
+      - '**.lua'
+      - '.luacheckrc'
+      - '.github/workflows/lualinter.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  luacheck:
+    name: Luacheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run Luacheck
+        uses: lunarmodules/luacheck@v1
+        with:
+          args: .
+
+  stylua:
+    name: StyLua (Format Check)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check formatting with StyLua
+        uses: JohnnyMorganz/stylua-action@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: 2.7.0
+          args: --check .

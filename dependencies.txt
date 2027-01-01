@@ -4,8 +4,14 @@ niri
 yazi
 wezterm
 cava
+fzf
+lazygit(still the best)
+neovim(still the best) + wl-clipboard
 btop(still the best)
-quickshell
+evince(still the best)
+quickshell(replaces eww, swayosd, swaync, swaylock)
 nemo(still good)
 loupe(photo viewer)
 xdg-mime + xdg-open
+fish + starship
+mpv + modernZ

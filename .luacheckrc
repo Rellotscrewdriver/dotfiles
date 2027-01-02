@@ -1,8 +1,8 @@
 std = "luajit"
 
 globals = {
-  "nvim",     -- if you have Neovim configs
-  "wezterm", -- if you have WezTerm configs
+  "vim",     -- Neovim configs
+  "wezterm", -- WezTerm configs
 }
 
 max_line_length = 120
